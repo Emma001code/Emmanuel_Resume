@@ -1,551 +1,585 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Education - Munezero's Resume</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Education - Emmanuel's Resume</title>
+    <link rel="icon" type="image/png" href="images/Emma's logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
     <script defer src="script.js"></script>
     <style>
-        :root {
-            --bg-color: #1F242D;
-            --text-color: #ffffff;
-            --accent-color: #00EEFF;
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --card-border: rgba(0, 238, 255, 0.1);
-            --card-shadow: rgba(0, 238, 255, 0.1);
-            --hover-shadow: rgba(0, 238, 255, 0.2);
-        }
+      :root {
+        --bg-color: #1f242d;
+        --text-color: #ffffff;
+        --accent-color: #00ff88;
+        --card-bg: rgba(255, 255, 255, 0.05);
+        --card-border: rgba(0, 255, 136, 0.1);
+        --card-shadow: rgba(0, 255, 136, 0.1);
+        --hover-shadow: rgba(0, 255, 136, 0.2);
+      }
 
-        [data-theme="light"] {
-            --bg-color: #ffffff;
-            --text-color: #1a1a1a;
-            --accent-color: #0066cc;
-            --card-bg: rgba(0, 0, 0, 0.05);
-            --card-border: rgba(0, 102, 204, 0.1);
-            --card-shadow: rgba(0, 102, 204, 0.1);
-            --hover-shadow: rgba(0, 102, 204, 0.2);
-        }
+      [data-theme="light"] {
+        --bg-color: #ffffff;
+        --text-color: #1a1a1a;
+        --accent-color: #0066cc;
+        --card-bg: rgba(0, 0, 0, 0.05);
+        --card-border: rgba(0, 102, 204, 0.1);
+        --card-shadow: rgba(0, 102, 204, 0.1);
+        --hover-shadow: rgba(0, 102, 204, 0.2);
+      }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            transition: background-color 0.3s, color 0.3s;
-        }
+      body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: background-color 0.3s, color 0.3s;
+      }
 
-        .education-section {
-            margin-top: 120px;
-            padding: 0 20px;
-        }
+      .education-section {
+        margin-top: 120px;
+        padding: 0 20px;
+      }
 
-        .education-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
+      .education-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
 
-        .section-title h1 {
-            font-size: 2.5rem;
-            color: var(--text-color);
-            font-family: 'Montserrat', sans-serif;
-            position: relative;
-            display: inline-block;
-        }
+      .section-title h1 {
+        font-size: 2.5rem;
+        color: var(--text-color);
+        font-family: "Times New Roman", serif;
+        position: relative;
+        display: inline-block;
+      }
 
-        .section-title h1::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--accent-color);
-            animation: shimmer 2s infinite;
-        }
+      .section-title h1::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--accent-color);
+        animation: shimmer 2s infinite;
+      }
 
-        .highlight {
-            color: var(--accent-color);
-        }
+      .highlight {
+        color: var(--accent-color);
+      }
 
+      .education-tabs {
+        display: flex;
+        gap: 1rem;
+        margin-bottom: 2rem;
+        justify-content: center;
+      }
+
+      .tab-button {
+        padding: 1rem 2rem;
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 10px;
+        color: var(--text-color);
+        font-family: "Times New Roman", serif;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 1.1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .tab-button.active {
+        background: var(--accent-color);
+        color: var(--bg-color);
+        transform: translateY(-2px);
+      }
+
+      .tab-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px var(--hover-shadow);
+      }
+
+      .tab-content {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      .qualification-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .qualification-item {
+        background: var(--card-bg);
+        border-radius: 15px;
+        padding: 2rem;
+        border: 1px solid var(--card-border);
+        box-shadow: 0 4px 6px var(--card-shadow);
+        transition: all 0.3s ease;
+      }
+
+      .qualification-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 15px var(--hover-shadow);
+      }
+
+      .qualification-title {
+        font-size: 1.5rem;
+        color: var(--text-color);
+        margin-bottom: 1.5rem;
+        font-family: "Times New Roman", serif;
+        position: relative;
+        display: inline-block;
+      }
+
+      .qualification-title::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 50%;
+        height: 2px;
+        background: var(--accent-color);
+      }
+
+      .qualification-details {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 1rem 2rem;
+        color: var(--text-color);
+        opacity: 0.9;
+        font-family: "Times New Roman", serif;
+      }
+
+      .detail-label {
+        font-weight: bold;
+        color: var(--accent-color);
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @keyframes shimmer {
+        0% {
+          background-position: -200% center;
+        }
+        100% {
+          background-position: 200% center;
+        }
+      }
+
+      @media (max-width: 768px) {
         .education-tabs {
-            display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
-            justify-content: center;
+          flex-direction: column;
         }
 
         .tab-button {
-            padding: 1rem 2rem;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 10px;
-            color: var(--text-color);
-            font-family: 'Montserrat', sans-serif;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .tab-button.active {
-            background: var(--accent-color);
-            color: var(--bg-color);
-            transform: translateY(-2px);
-        }
-
-        .tab-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px var(--hover-shadow);
-        }
-
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.5s ease;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .qualification-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .qualification-item {
-            background: var(--card-bg);
-            border-radius: 15px;
-            padding: 2rem;
-            border: 1px solid var(--card-border);
-            box-shadow: 0 4px 6px var(--card-shadow);
-            transition: all 0.3s ease;
-        }
-
-        .qualification-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px var(--hover-shadow);
-        }
-
-        .qualification-title {
-            font-size: 1.5rem;
-            color: var(--text-color);
-            margin-bottom: 1.5rem;
-            font-family: 'Montserrat', sans-serif;
-            position: relative;
-            display: inline-block;
-        }
-
-        .qualification-title::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 50%;
-            height: 2px;
-            background: var(--accent-color);
+          width: 100%;
+          justify-content: center;
         }
 
         .qualification-details {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 1rem 2rem;
-            color: var(--text-color);
-            opacity: 0.9;
-            font-family: 'Montserrat', sans-serif;
+          grid-template-columns: 1fr;
+          gap: 0.5rem;
         }
 
-        .detail-label {
-            font-weight: bold;
-            color: var(--accent-color);
+        .qualification-title {
+          font-size: 1.3rem;
         }
+      }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+      /* Profile section styles */
+      .profile-section {
+        margin: 4rem auto;
+        max-width: 1200px;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .profile-container {
+        display: flex;
+        align-items: center;
+        gap: 3rem;
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 3rem;
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--card-border);
+        box-shadow: 0 4px 15px var(--card-shadow);
+      }
+
+      .profile-container::before {
+        content: "";
+        position: absolute;
+        width: 150%;
+        height: 150%;
+        background: linear-gradient(
+          45deg,
+          transparent 0%,
+          rgba(0, 255, 136, 0.1) 50%,
+          transparent 100%
+        );
+        animation: shine 3s infinite linear;
+        pointer-events: none;
+      }
+
+      .profile-image-container {
+        flex: 0 0 300px;
+        position: relative;
+      }
+
+      .profile-image {
+        width: 300px;
+        height: 300px;
+        border-radius: 20px;
+        object-fit: cover;
+        border: 3px solid var(--accent-color);
+        transition: transform 0.3s ease;
+      }
+
+      .profile-image:hover {
+        transform: scale(1.02);
+      }
+
+      .profile-content {
+        flex: 1;
+      }
+
+      .profile-title {
+        font-size: 2.5rem;
+        color: var(--text-color);
+        margin-bottom: 1.5rem;
+        font-family: "Times New Roman", serif;
+      }
+
+      .profile-subtitle {
+        font-size: 1.2rem;
+        color: var(--accent-color);
+        margin-bottom: 2rem;
+        font-family: "Times New Roman", serif;
+      }
+
+      .profile-description {
+        font-size: 1.1rem;
+        color: var(--text-color);
+        opacity: 0.9;
+        line-height: 1.6;
+        margin-bottom: 2rem;
+      }
+
+      .profile-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .profile-tag {
+        padding: 0.5rem 1rem;
+        background: var(--accent-color);
+        color: var(--bg-color);
+        border-radius: 20px;
+        font-size: 0.9rem;
+        transition: transform 0.3s ease;
+      }
+
+      .profile-tag:hover {
+        transform: translateY(-2px);
+      }
+
+      @keyframes shine {
+        0% {
+          transform: translateX(-100%) translateY(-100%) rotate(45deg);
         }
-
-        @keyframes shimmer {
-            0% { background-position: -200% center; }
-            100% { background-position: 200% center; }
+        100% {
+          transform: translateX(100%) translateY(100%) rotate(45deg);
         }
+      }
 
-        @media (max-width: 768px) {
-            .education-tabs {
-                flex-direction: column;
-            }
-
-            .tab-button {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .qualification-details {
-                grid-template-columns: 1fr;
-                gap: 0.5rem;
-            }
-
-            .qualification-title {
-                font-size: 1.3rem;
-            }
-        }
-
-        /* Profile section styles */
-        .profile-section {
-            margin: 4rem auto;
-            max-width: 1200px;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
+      @media (max-width: 968px) {
         .profile-container {
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-            background: var(--card-bg);
-            border-radius: 20px;
-            padding: 3rem;
-            position: relative;
-            overflow: hidden;
-            border: 1px solid var(--card-border);
-            box-shadow: 0 4px 15px var(--card-shadow);
-        }
-
-        .profile-container::before {
-            content: '';
-            position: absolute;
-            width: 150%;
-            height: 150%;
-            background: linear-gradient(
-                45deg,
-                transparent 0%,
-                rgba(0, 238, 255, 0.1) 50%,
-                transparent 100%
-            );
-            animation: shine 3s infinite linear;
-            pointer-events: none;
+          flex-direction: column;
+          text-align: center;
+          padding: 2rem;
         }
 
         .profile-image-container {
-            flex: 0 0 300px;
-            position: relative;
+          flex: 0 0 auto;
         }
 
         .profile-image {
-            width: 300px;
-            height: 300px;
-            border-radius: 20px;
-            object-fit: cover;
-            border: 3px solid var(--accent-color);
-            transition: transform 0.3s ease;
-        }
-
-        .profile-image:hover {
-            transform: scale(1.02);
-        }
-
-        .profile-content {
-            flex: 1;
-        }
-
-        .profile-title {
-            font-size: 2.5rem;
-            color: var(--text-color);
-            margin-bottom: 1.5rem;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        .profile-subtitle {
-            font-size: 1.2rem;
-            color: var(--accent-color);
-            margin-bottom: 2rem;
-            font-family: 'Montserrat', sans-serif;
-        }
-
-        .profile-description {
-            font-size: 1.1rem;
-            color: var(--text-color);
-            opacity: 0.9;
-            line-height: 1.6;
-            margin-bottom: 2rem;
+          width: 250px;
+          height: 250px;
         }
 
         .profile-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1rem;
+          justify-content: center;
         }
-
-        .profile-tag {
-            padding: 0.5rem 1rem;
-            background: var(--accent-color);
-            color: var(--bg-color);
-            border-radius: 20px;
-            font-size: 0.9rem;
-            transition: transform 0.3s ease;
-        }
-
-        .profile-tag:hover {
-            transform: translateY(-2px);
-        }
-
-        @keyframes shine {
-            0% {
-                transform: translateX(-100%) translateY(-100%) rotate(45deg);
-            }
-            100% {
-                transform: translateX(100%) translateY(100%) rotate(45deg);
-            }
-        }
-
-        @media (max-width: 968px) {
-            .profile-container {
-                flex-direction: column;
-                text-align: center;
-                padding: 2rem;
-            }
-
-            .profile-image-container {
-                flex: 0 0 auto;
-            }
-
-            .profile-image {
-                width: 250px;
-                height: 250px;
-            }
-
-            .profile-tags {
-                justify-content: center;
-            }
-        }
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <button class="theme-toggle" onclick="toggleTheme()">
-        <i class="fas fa-moon"></i>
-        <span>Toggle Theme</span>
+      <i class="fas fa-moon"></i>
+      <span>Toggle Theme</span>
     </button>
 
     <section class="first_section">
-        <nav class="navbar container">
-            <div class="logo-container">
-                <div class="logo-image">
-                    <img src="images/logo.png" alt="logo" class="logo">
-                </div>
-                <span class="logo-text">Janviere Munezero</span>
-            </div>
-            <button class="mobile-menu-btn">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="skills.html">Skills</a></li>
-                <li><a href="education.html" class="active">Education</a></li>
-                <li><a href="experience.html">Experience</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+      <nav class="navbar container">
+        <div class="logo-container">
+          <div class="logo-image">
+            <img src="images/Emma's logo.png" alt="logo" class="logo" />
+          </div>
+          <span class="logo-text">Emmanuel Chibuikem</span>
+        </div>
+        <button class="mobile-menu-btn">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="skills.html">Skills</a></li>
+          <li><a href="education.html" class="active">Education</a></li>
+          <li><a href="experience.html">Experience</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
     </section>
 
     <main class="education-page">
-        <!-- Main Title -->
-        <div class="container">
-            <div class="title main-title">
-                <h1>My <span class="highlight">Education</span></h1>
-            </div>
+      <!-- Main Title -->
+      <div class="container">
+        <div class="title main-title">
+          <h1>My <span class="highlight">Education</span></h1>
         </div>
+      </div>
 
-        <!-- About My Educational Journey Section -->
-        <div class="profile-section">
-            <div class="profile-container">
-                <div class="profile-image-container">
-                    <img src="images/IMG_20240909_160200_1.jpg" alt="Janviere Munezero" class="profile-image">
-                </div>
-                <div class="profile-content">
-                    <h2 class="profile-title">About My Educational Journey</h2>
-                    <p class="profile-subtitle">Passionate Software Engineer and Educator</p>
-                    <p class="profile-description">
-                        As a software engineering student at African Leadership University, I blend my technical expertise 
-                        with a passion for education. My journey encompasses both frontend and backend development, 
-                        allowing me to create comprehensive solutions while sharing knowledge with others.
-                    </p>
-                    <div class="profile-tags">
-                        <span class="profile-tag">Frontend Developer</span>
-                        <span class="profile-tag">Backend Developer</span>
-                        <span class="profile-tag">Teacher</span>
-                        <span class="profile-tag">Problem Solver</span>
-                        <span class="profile-tag">Continuous Learner</span>
-                    </div>
-                </div>
+      <!-- About My Educational Journey Section -->
+      <div class="profile-section">
+        <div class="profile-container">
+          <div class="profile-image-container">
+            <img
+              src="images/Water.png"
+              alt="Emmanuel Chibuikem"
+              class="profile-image"
+            />
+          </div>
+          <div class="profile-content">
+            <h2 class="profile-title">About My Educational Journey</h2>
+            <p class="profile-subtitle">
+              Passionate Software Engineer and Educator
+            </p>
+            <p class="profile-description">
+              I am a dedicated software engineering student in African
+              Leadership University Rwanda with a strong foundation in software
+              engineering principles and a passion for crypto related projects. My educational
+              journey has equipped me with the skills to excel in both frontend
+              and backend development, as well as UI/UX design. I thrive on
+              solving complex problems and continuously learning new
+              technologies to stay at the forefront of the industry.
+            </p>
+            <div class="profile-tags">
+              <span class="profile-tag">Frontend Developer</span>
+              <span class="profile-tag">Backend Developer</span>
+              <span class="profile-tag">Web3 Enthusiast</span>
+              <span class="profile-tag">UI/UX Designer</span>
             </div>
+          </div>
         </div>
+      </div>
 
-        <!-- Education Sections -->
-        <div class="container">
-            <div class="education-container">
-                <div class="education-tabs">
-                    <button class="tab-button active" onclick="showTab('education')">
-                        <i class="fas fa-graduation-cap"></i>
-                        Education Qualification
-                    </button>
-                    <button class="tab-button" onclick="showTab('courses')">
-                        <i class="fas fa-certificate"></i>
-                        Short Courses
-                    </button>
+      <!-- Education Sections -->
+      <div class="container">
+        <div class="education-container">
+          <div class="education-tabs">
+            <button class="tab-button active" onclick="showTab('education')">
+              <i class="fas fa-graduation-cap"></i>
+              Education Qualification
+            </button>
+            <button class="tab-button" onclick="showTab('courses')">
+              <i class="fas fa-certificate"></i>
+              Short Courses
+            </button>
+          </div>
+
+          <div id="education" class="tab-content active">
+            <div class="qualification-list">
+              <div class="qualification-item">
+                <h3 class="qualification-title">
+                  Bachelor of Software Engineering
+                </h3>
+                <div class="qualification-details">
+                  <span class="detail-label">Institute:</span>
+                  <span>African Leadership University, Rwanda</span>
+                  <span class="detail-label">Session:</span>
+                  <span>may 2024-2027</span>
+                  <span class="detail-label">Result:</span>
+                  <span>Running (Second Year 2nd Trimester)</span>
                 </div>
+              </div>
 
-                <div id="education" class="tab-content active">
-                    <div class="qualification-list">
-                        <div class="qualification-item">
-                            <h3 class="qualification-title">Bachelor of Software Engineering</h3>
-                            <div class="qualification-details">
-                                <span class="detail-label">Institute:</span>
-                                <span>African Leadership University, Rwanda</span>
-                                <span class="detail-label">Session:</span>
-                                <span>2024 - 25</span>
-                                <span class="detail-label">Result:</span>
-                                <span>Running (3rd Semester)</span>
-                            </div>
-                        </div>
-
-                        <div class="qualification-item">
-                            <h3 class="qualification-title">Diploma in MPG (Mathematics Physics Geography)</h3>
-                            <div class="qualification-details">
-                                <span class="detail-label">Institute:</span>
-                                <span>Lycee Notre Dame de Citeaux, Rwanda</span>
-                                <span class="detail-label">Session:</span>
-                                <span>2020 - 23</span>
-                                <span class="detail-label">Result:</span>
-                                <span>60 out of 60</span>
-                            </div>
-                        </div>
-
-                        <div class="qualification-item">
-                            <h3 class="qualification-title">Secondary School Certificate (SSC)</h3>
-                            <div class="qualification-details">
-                                <span class="detail-label">Institute:</span>
-                                <span>College Marie Rein de la paix, Rwanda</span>
-                                <span class="detail-label">Session:</span>
-                                <span>2017 - 19</span>
-                                <span class="detail-label">Result:</span>
-                                <span>15 out of 8</span>
-                            </div>
-                        </div>
-                    </div>
+              <div class="qualification-item">
+                <h3 class="qualification-title">Blockchain Academy</h3>
+                <div class="qualification-details">
+                  <span class="detail-label">Institute:</span>
+                  <span>Enugu Crypto Programme</span>
+                  <span class="detail-label">Session:</span>
+                  <span>2024 - 25</span>
                 </div>
+              </div>
 
-                <div id="courses" class="tab-content">
-                    <div class="qualification-list">
-                        <div class="qualification-item">
-                            <h3 class="qualification-title">Teacher Training</h3>
-                            <div class="qualification-details">
-                                <span class="detail-label">Institute:</span>
-                                <span>IEE, Rwanda</span>
-                                <span class="detail-label">Duration:</span>
-                                <span>5 Months</span>
-                                <span class="detail-label">Result:</span>
-                                <span>Certificate</span>
-                            </div>
-                        </div>
-
-                        <div class="qualification-item">
-                            <h3 class="qualification-title">Frontend Development</h3>
-                            <div class="qualification-details">
-                                <span class="detail-label">Institute:</span>
-                                <span>K-lab Academy, Rwanda</span>
-                                <span class="detail-label">Duration:</span>
-                                <span>1 Month</span>
-                                <span class="detail-label">Result:</span>
-                                <span>Certificate</span>
-                            </div>
-                        </div>
-
-                        <div class="qualification-item">
-                            <h3 class="qualification-title">Professional Skills</h3>
-                            <div class="qualification-details">
-                                <span class="detail-label">Institute:</span>
-                                <span>ALX, Rwanda</span>
-                                <span class="detail-label">Duration:</span>
-                                <span>3 Months</span>
-                                <span class="detail-label">Result:</span>
-                                <span>Certificate</span>
-                            </div>
-                        </div>
-
-                        <div class="qualification-item">
-                            <h3 class="qualification-title">Backend Development</h3>
-                            <div class="qualification-details">
-                                <span class="detail-label">Institute:</span>
-                                <span>ALX, Rwanda</span>
-                                <span class="detail-label">Duration:</span>
-                                <span>2 Months</span>
-                                <span class="detail-label">Result:</span>
-                                <span>Running (2nd Month)</span>
-                            </div>
-                        </div>
-                    </div>
+              <div class="qualification-item">
+                <h3 class="qualification-title">
+                  Secondary School Certificate
+                </h3>
+                <div class="qualification-details">
+                  <span class="detail-label">Institute:</span>
+                  <span>City comprehensive High School Enugu</span>
+                  <span class="detail-label">Session:</span>
+                  <span>2017 - 23</span>
+                  <span class="detail-label">Result:</span>
+                  <span>WAEC: A-4 B-3 C-2</span>
                 </div>
+              </div>
             </div>
+          </div>
+
+          <div id="courses" class="tab-content">
+            <div class="qualification-list">
+              <div class="qualification-item">
+                <h3 class="qualification-title">
+                  ALX Virtual Assistant Course
+                </h3>
+                <div class="qualification-details">
+                  <span class="detail-label">Institute:</span>
+                  <span>ALX, Rwanda</span>
+                  <span class="detail-label">Status:</span>
+                  <span>Completed</span>
+                  <span class="detail-label">Duration:</span>
+                  <span>2 Months</span>
+                  <span class="detail-label">Result:</span>
+                  <span>Certificate</span>
+                </div>
+              </div>
+
+              <div class="qualification-item">
+                <h3 class="qualification-title">Complete Fullstack Development course</h3>
+                <div class="qualification-details">
+                  <span class="detail-label">Platform:</span>
+                  <span>Udemy Course(Angela Yu)</span>
+                  <span class="detail-label">Status:</span>
+                  <span>Completed</span>
+                  <span class="detail-label">Duration:</span>
+                  <span>6 Months</span>
+                  <span class="detail-label">Result:</span>
+                  <span>Certificate</span>
+                </div>
+              </div>
+
+              <div class="qualification-item">
+                <h3 class="qualification-title">UI/UX Design</h3>
+                <div class="qualification-details">
+                  <span class="detail-label">Platform:</span>
+                  <span>Udemy course</span>
+                  <span class="detail-label">Status:</span>
+                  <span>Completed</span>
+                  <span class="detail-label">Duration:</span>
+                  <span>2 Months</span>
+                  <span class="detail-label">Result:</span>
+                  <span>Certificate</span>
+                </div>
+              </div>
+
+              <div class="qualification-item">
+                <h3 class="qualification-title">Complete Data analyst Bootcamp Course</h3>
+                <div class="qualification-details">
+                  <span class="detail-label">Platform:</span>
+                  <span>Udemy course(Krish Naik)</span>
+                  <span class="detail-label">Status:</span>
+                  <span>In Progress</span>
+                  <span class="detail-label">Duration:</span>
+                  <span>Still Running</span>
+                  <span class="detail-label">Result:</span>
+                  <span>Certificate</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
     </main>
 
     <section class="third_section">
-        <footer class="container">
-            <p>2025 All Rights Reserved By Janviere Munezero</p>
-        </footer>
+      <footer class="container">
+        <p>2025 All Rights Reserved By Emmanuel Chibuikem</p>
+      </footer>
     </section>
-     <script>
-        // Theme toggle functionality
-        function toggleTheme() {
-            const body = document.documentElement;
-            const currentTheme = body.getAttribute('data-theme');
-            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-            body.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+    <script>
+      // Theme toggle functionality
+      function toggleTheme() {
+        const body = document.documentElement;
+        const currentTheme = body.getAttribute("data-theme");
+        const newTheme = currentTheme === "light" ? "dark" : "light";
+        body.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
 
-            // Update icon
-            const icon = document.querySelector('.theme-toggle i');
-            icon.className = newTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
-        }
+        // Update icon
+        const icon = document.querySelector(".theme-toggle i");
+        icon.className = newTheme === "light" ? "fas fa-sun" : "fas fa-moon";
+      }
 
-        // Load saved theme
-        document.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', savedTheme);
-            const icon = document.querySelector('.theme-toggle i');
-            icon.className = savedTheme === 'light' ? 'fas fa-sun' : 'fas fa-moon';
+      // Load saved theme
+      document.addEventListener("DOMContentLoaded", () => {
+        const savedTheme = localStorage.getItem("theme") || "dark";
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        const icon = document.querySelector(".theme-toggle i");
+        icon.className = savedTheme === "light" ? "fas fa-sun" : "fas fa-moon";
+      });
+
+      // Tab functionality
+      function showTab(tabId) {
+        // Hide all tab contents
+        document.querySelectorAll(".tab-content").forEach((content) => {
+          content.classList.remove("active");
         });
 
-        // Tab functionality
-        function showTab(tabId) {
-            // Hide all tab contents
-            document.querySelectorAll('.tab-content').forEach(content => {
-                content.classList.remove('active');
-            });
+        // Remove active class from all buttons
+        document.querySelectorAll(".tab-button").forEach((button) => {
+          button.classList.remove("active");
+        });
 
-            // Remove active class from all buttons
-            document.querySelectorAll('.tab-button').forEach(button => {
-                button.classList.remove('active');
-            });
+        // Show selected tab content
+        document.getElementById(tabId).classList.add("active");
 
-            // Show selected tab content
-            document.getElementById(tabId).classList.add('active');
-
-            // Add active class to clicked button
-            event.currentTarget.classList.add('active');
-        }
+        // Add active class to clicked button
+        event.currentTarget.classList.add("active");
+      }
     </script>
-</body>
+  </body>
 </html>

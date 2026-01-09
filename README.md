@@ -34,13 +34,13 @@ The website features three main projects:
    - Live exchange rate updates
    - Support for 170+ currencies
 
-## Technologies Used
-- HTML5
-- CSS3
-- JavaScript
-- Font Awesome Icons
-- Google Fonts (Montserrat)
-- External APIs for project functionality
+## Technical Stack
+
+- **HTML5** for structure
+- **CSS3** for styling (45KB of styles)
+- **JavaScript** for interactivity (13KB of scripts)
+- **Times New Roman** for typography
+- **Various images** for logos, profile picture, and project screenshots
 
 ## File Structure
 

@@ -3,175 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects - Munezero's Resume</title>
+    <title>Projects - Emmanuel's Resume</title>
+    <link rel="icon" type="image/png" href="images/Emma's logo.png">
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <script defer src="script.js"></script>
     <style>
-        :root {
-            --bg-color: #1F242D;
-            --text-color: #ffffff;
-            --accent-color: #00EEFF;
-            --card-bg: rgba(255, 255, 255, 0.05);
-            --card-border: rgba(0, 238, 255, 0.1);
-            --card-shadow: rgba(0, 238, 255, 0.1);
-            --hover-shadow: rgba(0, 238, 255, 0.2);
-            --icon-invert: 1;
-        }
-
-        [data-theme="light"] {
-            --bg-color: #ffffff;
-            --text-color: #1a1a1a;
-            --accent-color: #0066cc;
-            --card-bg: rgba(0, 0, 0, 0.05);
-            --card-border: rgba(0, 102, 204, 0.1);
-            --card-shadow: rgba(0, 102, 204, 0.1);
-            --hover-shadow: rgba(0, 102, 204, 0.2);
-            --icon-invert: 0.2;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        .theme-toggle {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            z-index: 1000;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            border-radius: 25px;
-            padding: 10px 20px;
-            cursor: pointer;
-            color: var(--text-color);
-            font-family: 'Montserrat', sans-serif;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .theme-toggle:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 10px var(--hover-shadow);
-        }
-
         .projects-section {
-            margin-top: 120px;
-            padding: 0 20px;
-            min-height: calc(100vh - 200px);
+            padding-top: 100px;
         }
 
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-        }
-
-        .section-title h1 {
-            font-size: 2.5rem;
-            color: var(--text-color);
-            font-family: 'Montserrat', sans-serif;
-            position: relative;
-            display: inline-block;
-        }
-
-        .section-title h1::after {
-            content: '';
-            position: absolute;
-            bottom: -10px;
-            left: 0;
-            width: 100%;
-            height: 3px;
-            background: var(--accent-color);
+        .projects-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
         }
 
         .projects-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto 3rem;
-            padding: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
         }
 
         .project-card {
-            perspective: 1500px;
-            height: 450px;
-            cursor: pointer;
-            position: relative;
-            background: transparent;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: 100%;
+            min-height: 450px;
         }
 
-        .project-card::after {
-            content: none;
+        .project-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
         }
 
-        .project-image-container {
-            width: 100%;
-            height: 280px;
-            overflow: hidden;
-            border-radius: 12px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-            margin-bottom: 1rem;
-            border: 1px solid var(--card-border);
+        .project-header {
             display: flex;
             align-items: center;
-            justify-content: center;
-            background: var(--bg-color);
-            position: relative;
-            padding: 15px;
+            margin-bottom: 15px;
         }
 
-        .project-image {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            transition: transform 0.5s ease;
+        .project-title {
+            flex: 1;
+            font-size: 1.3rem;
+            color: #00FF88;
+            font-family: 'Times New Roman', serif;
+            margin: 0;
         }
 
-        .project-card:hover .project-image {
-            transform: scale(1.02);
+        .project-title a {
+            color: inherit;
+            text-decoration: none;
         }
 
-        .view-details-button {
-            position: absolute;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--accent-color);
-            color: var(--bg-color);
-            padding: 10px 25px;
-            border-radius: 25px;
-            font-size: 1rem;
-            font-weight: 500;
-            border: none;
-            cursor: pointer;
-            opacity: 1;
-            transition: all 0.3s ease;
-            z-index: 2;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        .project-title a:hover {
+            text-decoration: underline;
         }
 
-        .project-card:hover .view-details-button {
-            opacity: 1;
-            transform: translateX(-50%) translateY(-5px);
+        .project-title img {
+            width: 24px;
+            height: 24px;
+            margin-left: 10px;
         }
 
+        .project-description {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .project-language {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-family: 'Times New Roman', serif;
+        }
+
+        .language-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #00FF88;
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-family: 'Times New Roman', serif;
+        }
+
+        .project-stat {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* Flip Card Styles */
         .project-card-inner {
             position: relative;
             width: 100%;
             height: 100%;
-            text-align: center;
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.6s;
             transform-style: preserve-3d;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            border-radius: 15px;
         }
 
         .project-card.flipped .project-card-inner {
@@ -184,374 +133,174 @@
             width: 100%;
             height: 100%;
             backface-visibility: hidden;
-            border-radius: 15px;
-            background: var(--card-bg);
-            border: 1px solid var(--card-border);
-            padding: 0;
-            overflow: hidden;
-        }
-
-        .project-card-front {
-            display: flex;
-            flex-direction: column;
+            -webkit-backface-visibility: hidden;
         }
 
         .project-card-back {
             transform: rotateY(180deg);
-            background: var(--bg-color);
-            display: flex;
-            flex-direction: column;
-            padding: 2rem;
         }
 
-        .project-info-front {
-            padding: 1.5rem;
-            text-align: center;
-            position: relative;
-        }
-
-        .project-info-back {
-            padding: 2rem;
-            background: var(--card-bg);
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            position: relative;
-            overflow-y: auto;
-        }
-
-        .project-info-back::-webkit-scrollbar {
-            width: 8px;
-        }
-
-        .project-info-back::-webkit-scrollbar-track {
-            background: var(--bg-color);
-            border-radius: 4px;
-        }
-
-        .project-info-back::-webkit-scrollbar-thumb {
-            background: var(--accent-color);
-            border-radius: 4px;
-        }
-
-        .back-to-image {
-            position: sticky;
-            top: 15px;
-            right: 15px;
-            float: right;
-            background: var(--accent-color);
-            color: var(--bg-color);
-            border: none;
-            padding: 8px 15px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            z-index: 3;
-            margin-bottom: 1rem;
-        }
-
-        .project-title {
-            font-size: 1.8rem;
-            color: var(--text-color);
-            margin: 0.5rem 0;
-            font-weight: 700;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        }
-
-        .project-description {
-            color: var(--text-color);
-            line-height: 1.8;
-            font-size: 1.1rem;
-            margin: 1.5rem 0;
-            text-align: left;
-            opacity: 0.9;
-            background: var(--card-bg);
-            padding: 1.5rem;
+        .project-image-container {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
             border-radius: 10px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .project-features {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            text-align: left;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-        }
-
-        .project-features li {
-            margin: 0.5rem 0;
-            padding-left: 1.8rem;
-            position: relative;
-            display: flex;
-            align-items: center;
-            line-height: 1.4;
-        }
-
-        .project-features li::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--accent-color);
-            font-weight: bold;
-            font-size: 1.2rem;
-        }
-
-        .flip-icon {
-            position: absolute;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            font-size: 1.8rem;
-            color: var(--accent-color);
-            animation: bounce 2s infinite;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-            z-index: 2;
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: translateY(0);
-            }
-            40% {
-                transform: translateY(-5px);
-            }
-            60% {
-                transform: translateY(-3px);
-            }
-        }
-
-        .github-section {
-            text-align: center;
-            margin: 4rem 0;
-            padding: 2rem;
-            background: var(--card-bg);
-            border-radius: 15px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .github-text {
-            font-size: 1.2rem;
-            color: var(--text-color);
-            margin-bottom: 2rem;
-        }
-
-        .github-button {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            padding: 1rem 2rem;
-            background: var(--accent-color);
-            color: var(--bg-color);
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: 600;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .github-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 4px 15px rgba(0, 238, 255, 0.3);
-        }
-
-        .github-icon {
-            width: 24px;
-            height: 24px;
-        }
-
-        @media (max-width: 992px) {
-            .projects-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1.5rem;
-            }
-            .project-card {
-                height: 420px;
-            }
-            .project-image-container {
-                height: 250px;
-            }
-            .project-title {
-                font-size: 1.6rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .projects-grid {
-                grid-template-columns: 1fr;
-                padding: 10px;
-        }
-            .project-card {
-                height: 480px;
-            }
-            .project-image-container {
-                height: 250px;
-            }
-            .project-title {
-                font-size: 1.5rem;
-            }
-            .project-info-back {
-                padding: 1.5rem;
-            }
-            .project-features {
-                grid-template-columns: 1fr;
-            }
-            .view-details-button {
-                opacity: 1;
-                transform: translateX(-50%) translateY(0);
-            }
-        }
-
-        .project-description-container {
-            background: var(--card-bg);
-            border-radius: 12px;
-            padding: 2rem;
-            height: 100%;
-            overflow-y: auto;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .project-overview {
-            color: var(--text-color);
-            line-height: 1.8;
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            text-align: left;
-            border-bottom: 2px solid var(--accent-color);
-            padding-bottom: 1.5rem;
-        }
-
-        .project-tech {
-            color: var(--accent-color);
-            font-weight: 600;
-            margin-top: 0.5rem;
-            font-size: 1rem;
-        }
-
-        .features-section {
-            margin-top: 1.5rem;
-        }
-
-        .features-title {
-            font-size: 1.3rem;
-            color: var(--text-color);
-            margin-bottom: 1rem;
-            font-weight: 600;
-            text-align: left;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .features-title i {
-            color: var(--accent-color);
-        }
-
-        .project-features {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            text-align: left;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-        }
-
-        .project-features li {
-            margin: 0.5rem 0;
-            padding-left: 1.8rem;
-            position: relative;
-            display: flex;
-            align-items: center;
-            line-height: 1.6;
-            color: var(--text-color);
-        }
-
-        .project-features li::before {
-            content: '✓';
-            position: absolute;
-            left: 0;
-            color: var(--accent-color);
-            font-weight: bold;
-        }
-
-        .view-details-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.7);
+            margin-bottom: 15px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.03);
             display: flex;
             align-items: center;
             justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            border-radius: 12px;
         }
 
-        .project-card:hover .view-details-overlay {
-            opacity: 1;
+        .project-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+            min-height: 220px;
         }
 
-        .view-details-button {
-            background: var(--accent-color);
-            color: var(--bg-color);
-            padding: 12px 30px;
-            border-radius: 25px;
-            font-size: 1.1rem;
-            font-weight: 500;
-            border: none;
+        .project-image-container:hover .project-image {
+            transform: scale(1.05);
+        }
+
+        .project-info-front {
+            text-align: center;
+        }
+
+        .click-hint {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            transition: color 0.3s ease;
+        }
+
+        .project-card:hover .click-hint {
+            color: #00FF88;
+        }
+
+        .project-description-container {
+            height: 100%;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+
+        .project-description-container::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .project-description-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .project-description-container::-webkit-scrollbar-thumb {
+            background: #00FF88;
+            border-radius: 10px;
+        }
+
+        .back-to-image {
+            background: rgba(0, 255, 136, 0.1);
+            color: #00FF88;
+            border: 1px solid #00FF88;
+            padding: 8px 15px;
+            border-radius: 5px;
             cursor: pointer;
+            margin-bottom: 15px;
+            font-family: 'Times New Roman', serif;
             transition: all 0.3s ease;
-            display: flex;
+        }
+
+        .back-to-image:hover {
+            background: rgba(0, 255, 136, 0.2);
+        }
+
+        .project-overview {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-family: 'Times New Roman', serif;
+            font-size: 0.95rem;
+        }
+
+        .project-tech {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 5px;
+            font-size: 0.85rem;
+            color: #00FF88;
+        }
+
+        .features-section {
+            margin-top: 20px;
+        }
+
+        .features-title {
+            color: #00FF88;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .project-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .project-features li {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+            font-family: 'Times New Roman', serif;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .project-features li::before {
+            content: "▸";
+            color: #00FF88;
+            position: absolute;
+            left: 0;
+        }
+
+        .github-link {
+            display: inline-flex;
             align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            gap: 8px;
+            background: rgba(0, 255, 136, 0.1);
+            color: #00FF88;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-family: 'Times New Roman', serif;
+            transition: all 0.3s ease;
+            border: 1px solid #00FF88;
         }
 
-        .view-details-button:hover {
+        .github-link:hover {
+            background: rgba(0, 255, 136, 0.2);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
         }
 
-        .view-details-button i {
-            font-size: 1.2rem;
+        .github-link img {
+            width: 20px;
+            height: 20px;
         }
 
         @media (max-width: 768px) {
-            .project-card-back {
-                padding: 1.5rem;
+            .projects-grid {
+                grid-template-columns: 1fr;
             }
 
-            .project-description-container {
-                padding: 1.5rem;
-            }
-
-            .project-overview {
-                font-size: 1rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .features-title {
-                font-size: 1.2rem;
-            }
-
-            .project-features li {
-                font-size: 0.95rem;
-            }
-
-            .view-details-overlay {
-                opacity: 1;
-                background: rgba(0, 0, 0, 0.5);
+            .project-image-container {
+                height: 180px;
             }
         }
     </style>
@@ -561,9 +310,9 @@
         <nav class="navbar container">
             <div class="logo-container">
                 <div class="logo-image">
-                    <img src="images/logo.png" alt="logo" class="logo">
+                    <img src="images/Emma's logo.png" alt="logo" class="logo">
                 </div>
-                <span class="logo-text">Janviere Munezero</span>
+                <span class="logo-text">Emmanuel Chibuikem</span>
             </div>
             <button class="mobile-menu-btn">
                 <span></span>
@@ -588,15 +337,16 @@
             </div>
             
             <div class="projects-grid">
-                <!-- Weather App -->
+                <!-- Cropwise -->
                 <div class="project-card">
                     <div class="project-card-inner">
                         <div class="project-card-front">
                             <div class="project-image-container">
-                                <img src="images/weather app.png" alt="Weather App" class="project-image">
+                                <img src="images/Crop2.png" alt="Cropwise" class="project-image">
                             </div>
                             <div class="project-info-front">
-                                <h3 class="project-title">Weather App</h3>
+                                <h3 class="project-title">Cropwise</h3>
+                                <p class="click-hint">Click image for more info</p>
                             </div>
                         </div>
                         <div class="project-card-back">
@@ -604,40 +354,32 @@
                                 <button class="back-to-image">
                                     <i class="fas fa-arrow-left"></i> Back to Image
                                 </button>
-                                <h3 class="project-title">Weather App</h3>
+                                <h3 class="project-title">Cropwise – Agricultural Web Marketplace</h3>
                                 <div class="project-overview">
-                                    A comprehensive weather application that provides users with real-time weather information for any location worldwide. This app helps users stay informed about current weather conditions and plan their activities accordingly.
+                                    An AI-powered agricultural marketplace platform that connects farmers with buyers, provides expert farming advice, and offers comprehensive agricultural services including weather information and soil analysis.
                                     <div class="project-tech">
-                                        Technologies: HTML, CSS, JavaScript, Weather API
+                                        Technologies: Node.js, Express.js, JavaScript, Firebase, OpenRouter API, HTML5, CSS3, DeepSeek API
                                     </div>
                                 </div>
-                                <div class="features-section">
-                                    <h4 class="features-title">
-                                        <i class="fas fa-star"></i> Key Features
-                                    </h4>
-                                    <ul class="project-features">
-                                        <li>Real-time weather updates with live data</li>
-                                        <li>Location-based weather forecasting</li>
-                                        <li>5-day weather prediction</li>
-                                        <li>Temperature, humidity, and wind details</li>
-                                        <li>Weather alerts and notifications</li>
-                                        <li>Mobile-responsive design</li>
-                                    </ul>
-                                </div>
+                                <a href="https://github.com/Emma001code/cropwise" target="_blank" class="github-link" rel="noopener noreferrer">
+                                    <img src="images/github-logo.png" alt="GitHub">
+                                    View on GitHub
+                                </a>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Age Calculator -->
+                <!-- UzimaAI -->
                 <div class="project-card">
                     <div class="project-card-inner">
                         <div class="project-card-front">
                             <div class="project-image-container">
-                                <img src="images/age calculator.png" alt="Age Calculator" class="project-image">
+                                <img src="images/Uzima Image.jpg" alt="UzimaAI" class="project-image">
                             </div>
                             <div class="project-info-front">
-                                <h3 class="project-title">Age Calculator</h3>
+                                <h3 class="project-title">UzimaAI</h3>
+                                <p class="click-hint">Click image for more info</p>
                             </div>
                         </div>
                         <div class="project-card-back">
@@ -645,26 +387,83 @@
                                 <button class="back-to-image">
                                     <i class="fas fa-arrow-left"></i> Back to Image
                                 </button>
-                                <h3 class="project-title">Age Calculator</h3>
+                                <h3 class="project-title">UzimaAI – Health Management Platform</h3>
                                 <div class="project-overview">
-                                    A precise age calculation tool that helps users determine exact age differences between dates. Perfect for calculating ages for legal documents, eligibility verification, or personal records.
+                                    A comprehensive health management platform developed during the ALU AI Symposium hackathon. Features AI-powered health assistance, medicine search, and emergency contact management.
                                     <div class="project-tech">
-                                        Technologies: HTML, CSS, JavaScript, Date Manipulation Libraries
+                                        Technologies: React Native, Expo, PHP, MySQL, React, Node.js, Express.js, TypeScript, JWT
                                     </div>
                                 </div>
-                                <div class="features-section">
-                                    <h4 class="features-title">
-                                        <i class="fas fa-star"></i> Key Features
-                                    </h4>
-                                    <ul class="project-features">
-                                        <li>Accurate age calculation in years, months, and days</li>
-                                        <li>User-friendly date input interface</li>
-                                        <li>Future date age prediction</li>
-                                        <li>Birthday countdown calculator</li>
-                                        <li>Automatic validation of dates</li>
-                                        <li>Responsive design for all devices</li>
-                                    </ul>
+                                <a href="https://github.com/goldensash1/uzimaai" target="_blank" class="github-link" rel="noopener noreferrer">
+                                    <img src="images/github-logo.png" alt="GitHub">
+                                    View on GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mini Oxford Dictionary App -->
+                <div class="project-card">
+                    <div class="project-card-inner">
+                        <div class="project-card-front">
+                            <div class="project-image-container">
+                                <img src="images/Mini oxford.png" alt="Mini Oxford Dictionary" class="project-image">
+                            </div>
+                            <div class="project-info-front">
+                                <h3 class="project-title">Mini Oxford Dictionary</h3>
+                                <p class="click-hint">Click image for more info</p>
+                            </div>
+                        </div>
+                        <div class="project-card-back">
+                            <div class="project-description-container">
+                                <button class="back-to-image">
+                                    <i class="fas fa-arrow-left"></i> Back to Image
+                                </button>
+                                <h3 class="project-title">Mini Oxford Dictionary App</h3>
+                                <div class="project-overview">
+                                    A comprehensive dictionary application providing word definitions, pronunciations, and examples. Features modern UI with dark/light mode and user-friendly search functionality.
+                                    <div class="project-tech">
+                                        Technologies: HTML5, CSS3, JavaScript, Nginx, Load Balancing, Free Dictionary API
+                                    </div>
                                 </div>
+                                <a href="https://github.com/Emma001code/DictionaryApp" target="_blank" class="github-link" rel="noopener noreferrer">
+                                    <img src="images/github-logo.png" alt="GitHub">
+                                    View on GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web3 Portfolio CV -->
+                <div class="project-card">
+                    <div class="project-card-inner">
+                        <div class="project-card-front">
+                            <div class="project-image-container">
+                                <img src="images/web3.png" alt="Web3 Portfolio CV" class="project-image">
+                            </div>
+                            <div class="project-info-front">
+                                <h3 class="project-title">Web3 Portfolio CV</h3>
+                                <p class="click-hint">Click image for more info</p>
+                            </div>
+                        </div>
+                        <div class="project-card-back">
+                            <div class="project-description-container">
+                                <button class="back-to-image">
+                                    <i class="fas fa-arrow-left"></i> Back to Image
+                                </button>
+                                <h3 class="project-title">Web3 Portfolio CV</h3>
+                                <div class="project-overview">
+                                    An innovative interactive portfolio showcasing Web3 community roles and ambassador positions. Features stunning 3D visualizations and modern web effects.
+                                    <div class="project-tech">
+                                        Technologies: HTML5, CSS3, JavaScript, Three.js, Vite, WebGL
+                                    </div>
+                                </div>
+                                <a href="https://github.com/Emma001code/web3-CV" target="_blank" class="github-link" rel="noopener noreferrer">
+                                    <img src="images/github-logo.png" alt="GitHub">
+                                    View on GitHub
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -675,10 +474,11 @@
                     <div class="project-card-inner">
                         <div class="project-card-front">
                             <div class="project-image-container">
-                                <img src="images/current converter.png" alt="Currency Converter" class="project-image">
+                                <img src="images/currency converter.png" alt="Currency Converter" class="project-image">
                             </div>
                             <div class="project-info-front">
                                 <h3 class="project-title">Currency Converter</h3>
+                                <p class="click-hint">Click image for more info</p>
                             </div>
                         </div>
                         <div class="project-card-back">
@@ -688,24 +488,15 @@
                                 </button>
                                 <h3 class="project-title">Currency Converter</h3>
                                 <div class="project-overview">
-                                    An efficient currency conversion application that provides real-time exchange rates for multiple currencies worldwide. Essential for international transactions, travel planning, and financial calculations.
+                                    An efficient currency conversion application that provides real-time exchange rates for multiple currencies worldwide. Features accurate calculations with robust input validation and error handling.
                                     <div class="project-tech">
-                                        Technologies: HTML, CSS, JavaScript, Exchange Rate API
+                                        Technologies: HTML5, CSS3, JavaScript (ES6+), ExchangeRate-API v6
                                     </div>
                                 </div>
-                                <div class="features-section">
-                                    <h4 class="features-title">
-                                        <i class="fas fa-star"></i> Key Features
-                                    </h4>
-                                    <ul class="project-features">
-                                        <li>Live exchange rate updates</li>
-                                        <li>Support for 170+ currencies</li>
-                                        <li>Historical rate comparison</li>
-                                        <li>Favorite currency pairs</li>
-                                        <li>Currency rate alerts</li>
-                                        <li>Offline mode with latest rates</li>
-                                    </ul>
-                                </div>
+                                <a href="https://github.com/Emma001code/Currency_Converter" target="_blank" class="github-link" rel="noopener noreferrer">
+                                    <img src="images/github-logo.png" alt="GitHub">
+                                    View on GitHub
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -715,7 +506,7 @@
             <!-- GitHub Section -->
             <div class="github-section">
                 <p class="github-text">Discover more of my projects on GitHub and contribute!</p>
-                <a href="https://github.com/Janviere-dev?tab=repositories" target="_blank" class="github-button">
+                <a href="https://github.com/Emma001code?tab=repositories" target="_blank" class="github-button">
                     <img src="images/github-logo.png" alt="GitHub" class="github-icon">
                     Visit My GitHub Repo
                 </a>
@@ -725,7 +516,7 @@
 
     <section class="third_section">
         <footer class="container">
-            <p>2025 All Rights Reserved By Janviere Munezero</p>
+            <p>2025 All Rights Reserved By Emmanuel Chibuikem</p>
         </footer>
     </section>
 

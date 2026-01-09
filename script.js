@@ -1,4 +1,4 @@
-const words = ["Frontend Developer", "UI Designer", "Backend Developer", "Teacher"];
+const words = ["Frontend Developer", "UI/UX Designer", "Backend Developer", "Web3 Specialist"];
 let i = 0;
 let txt = '';
 let wordIndex = 0;
@@ -375,4 +375,110 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// Particle background inspired by your React code
 
+const canvas = document.getElementById('particle-bg');
+const ctx = canvas.getContext('2d');
+
+let width = window.innerWidth;
+let height = window.innerHeight;
+canvas.width = width;
+canvas.height = height;
+
+const PARTICLE_COUNT = 500;
+const PARTICLE_COLORS = ['#00FF88'];
+const PARTICLE_BASE_SIZE = 3;
+const PARTICLE_SIZE_RANDOMNESS = 2;
+const PARTICLE_SPREAD = Math.sqrt(width * width + height * height) / 1.1;
+const SPEED = 1.5;
+
+function randomColor() {
+  return PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)];
+}
+
+function randomBetween(a, b) {
+  return a + Math.random() * (b - a);
+}
+
+function randomSpherePoint() {
+  // Uniformly distributed point on/in a sphere
+  let u = Math.random();
+  let v = Math.random();
+  let theta = 2 * Math.PI * u;
+  let phi = Math.acos(2 * v - 1);
+  let r = Math.cbrt(Math.random());
+  return {
+    x: r * Math.sin(phi) * Math.cos(theta),
+    y: r * Math.sin(phi) * Math.sin(theta),
+    z: r * Math.cos(phi)
+  };
+}
+
+class Particle {
+  constructor() {
+    const pos = randomSpherePoint();
+    this.baseX = pos.x * PARTICLE_SPREAD + width / 2;
+    this.baseY = pos.y * PARTICLE_SPREAD + height / 2;
+    this.baseZ = pos.z * 10;
+    this.color = randomColor();
+    this.size = PARTICLE_BASE_SIZE + Math.random() * PARTICLE_SIZE_RANDOMNESS;
+    this.random = [Math.random(), Math.random(), Math.random(), Math.random()];
+  }
+
+  update(time, mouse) {
+    // Animate position (inspired by your React/GLSL code)
+    let t = time * SPEED;
+    let x = this.baseX + Math.sin(t * this.random[2] + 6.28 * this.random[3]) * (0.1 + 1.4 * this.random[0]) * 20;
+    let y = this.baseY + Math.sin(t * this.random[1] + 6.28 * this.random[0]) * (0.1 + 1.4 * this.random[3]) * 20;
+
+    // Optional: move with mouse
+    if (mouse) {
+      x += (mouse.x - width / 2) * 0.1;
+      y += (mouse.y - height / 2) * 0.1;
+    }
+
+    this.screenX = x;
+    this.screenY = y;
+  }
+
+  draw(ctx) {
+    ctx.beginPath();
+    ctx.arc(this.screenX, this.screenY, this.size, 0, 2 * Math.PI);
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = 0.8;
+    ctx.fill();
+    ctx.globalAlpha = 1.0;
+  }
+}
+
+let particles = [];
+for (let i = 0; i < PARTICLE_COUNT; i++) {
+  particles.push(new Particle());
+}
+
+let mouse = null;
+canvas.addEventListener('mousemove', (e) => {
+  mouse = { x: e.clientX, y: e.clientY };
+});
+canvas.addEventListener('mouseleave', () => {
+  mouse = null;
+});
+
+function resizeCanvas() {
+  width = window.innerWidth;
+  height = window.innerHeight;
+  canvas.width = width;
+  canvas.height = height;
+}
+window.addEventListener('resize', resizeCanvas);
+
+function animate() {
+  ctx.clearRect(0, 0, width, height);
+  let time = performance.now() * 0.001;
+  for (let p of particles) {
+    p.update(time, mouse);
+    p.draw(ctx);
+  }
+  requestAnimationFrame(animate);
+}
+animate();
